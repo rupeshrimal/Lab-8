@@ -1,0 +1,16 @@
+{
+  "name": "form_action_lab",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "sass-build":"sass --no-source-map scss:css",
+    "sass-watch":"sass --watch --no-source-map scss:css"
+  },
+  "author": "Rupesh Rimal",
+  "license": "ISC",
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "sass": "^1.94.0"
+  }
+}

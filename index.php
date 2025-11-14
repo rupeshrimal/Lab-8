@@ -1,97 +1,117 @@
 <?php 
-  $title = "Client Form";
-  require_once './includes/header.php'; 
+  $title = "Client Information Form";
+  require_once './includes/header.php';
+  require_once './db/conn.php';
+
+  $message = "";
+
+  // ---------- DELETE LOGIC ----------
+  if (isset($_POST['delete_btn'])) {
+      $delete_id = $_POST['delete_id'];
+
+      if (is_numeric($delete_id)) {
+          $sql = "DELETE FROM client_info WHERE client_id = $delete_id";
+          mysqli_query($conn, $sql);
+
+          if (mysqli_affected_rows($conn) > 0) {
+              $message = "<div class='alert alert-success text-center'>Record with ID $delete_id deleted successfully!</div>";
+          } else {
+              $message = "<div class='alert alert-warning text-center'>No record found with ID $delete_id.</div>";
+          }
+
+      } else {
+          $message = "<div class='alert alert-danger text-center'>Invalid ID. Enter a number.</div>";
+      }
+  }
 ?>
 
-<div class="container mt-5">
+<div class="container mt-4">
+
   <h1 class="text-center mb-4">Client Information Form</h1>
 
-  <!--  FORM SECTION -->
-  <form method="post" action="receive.php">
-    
-    <!-- Email -->
+  <!-- SHOW DELETE MESSAGE -->
+  <?= $message ?>
+
+  <!-- ---------- FORM SECTION ---------- -->
+  <form method="POST" action="receive.php">
+
     <div class="mb-3">
-      <label for="email" class="form-label">Email</label>
-      <input type="email" class="form-control" id="email" name="email" required>
+      <label>Email</label>
+      <input type="email" name="email" class="form-control" required>
     </div>
 
-    <!-- Address -->
     <div class="mb-3">
-      <label for="address" class="form-label">Address</label>
-      <input type="text" class="form-control" id="address" name="address" required>
+      <label>Address</label>
+      <input type="text" name="address" class="form-control" required>
     </div>
 
-    <!-- City, Province, Area Code -->
     <div class="row">
       <div class="col-md-4 mb-3">
-        <label for="city" class="form-label">City</label>
-        <input type="text" class="form-control" id="city" name="city" required>
+        <label>City</label>
+        <input type="text" name="city" class="form-control" required>
       </div>
 
       <div class="col-md-4 mb-3">
-        <label for="province" class="form-label">Province</label>
-        <select class="form-select" id="province" name="province" required>
-          <option value="" disabled selected>Choose...</option>
+        <label>Province</label>
+        <select name="province" class="form-control" required>
+          <option value="">Choose...</option>
+          <option>Ontario</option>
+          <option>Quebec</option>
           <option>Alberta</option>
           <option>British Columbia</option>
           <option>Manitoba</option>
-          <option>New Brunswick</option>
-          <option>Newfoundland and Labrador</option>
-          <option>Northwest Territories</option>
-          <option>Nova Scotia</option>
-          <option>Nunavut</option>
-          <option>Ontario</option>
-          <option>Prince Edward Island</option>
-          <option>Quebec</option>
-          <option>Saskatchewan</option>
-          <option>Yukon</option>
         </select>
       </div>
 
       <div class="col-md-4 mb-3">
-        <label for="postal_code" class="form-label">Area Code</label>
-        <input type="text" class="form-control" id="postal_code" name="postal_code" required>
+        <label>Area Code</label>
+        <input type="text" name="postalcode" class="form-control" required>
       </div>
     </div>
 
-    <!-- Submit Button -->
     <button type="submit" class="btn btn-primary">Submit</button>
+
   </form>
 
-  <!--  VIEW RECORDS BUTTON -->
-  <div class="container mt-4">
-    <div class="row justify-content-center">
-      <div class="col-8">
-        <a href="viewrecords.php" 
-           class="btn btn-info w-100" 
-           style="background-color:#00cfff; border:none;">
-          View Records
-        </a>
-      </div>
-    </div>
+  <!-- ---------- VIEW RECORDS BUTTON ---------- -->
+  <div class="text-center mt-4">
+    <a href="viewrecords.php" 
+       class="btn" 
+       style="width: 100%; background-color: #00c8f8; color: black; font-weight: bold;">
+       View Records
+    </a>
   </div>
 
-  <!--  DELETE SECTION -->
-  <div class="container mt-3">
-    <div class="row justify-content-center">
-      <div class="col-8 d-flex p-0">
-        <!-- Green label -->
-        <div class="bg-success bg-opacity-25 text-center p-2" 
-             style="width:25%; border-top-left-radius:6px; border-bottom-left-radius:6px;">
-          Primary Key
-        </div>
-        <!-- Red button -->
-        <a href="delete.php" 
-           class="btn btn-danger w-100" 
-           style="border-top-left-radius:0; border-bottom-left-radius:0;">
-          To delete a record, click this button
-        </a>
-      </div>
-    </div>
+  <!-- ---------- INLINE DELETE SECTION ---------- -->
+  <div class="d-flex justify-content-center mt-3">
+
+    <form method="POST" class="d-flex" style="width: 100%;">
+
+      <!-- GREEN INPUT (PRIMARY KEY) -->
+      <input type="number" 
+             name="delete_id" 
+             placeholder="Primary Key (Client ID)" 
+             class="form-control" 
+             style="background-color: #d4edda; 
+                    border: none; 
+                    border-radius: 8px 0 0 8px; 
+                    font-weight: bold;">
+
+      <!-- RED DELETE BUTTON -->
+      <button type="submit" 
+              name="delete_btn" 
+              class="btn" 
+              style="background-color: #dc3545; 
+                     color: white; 
+                     width: 60%; 
+                     border-radius: 0 8px 8px 0;">
+        To delete a record, click this button
+      </button>
+
+    </form>
+
   </div>
 
 </div>
 
-<?php 
-  require_once './includes/footer.php'; 
-?>
+<?php require_once './includes/footer.php'; ?>
